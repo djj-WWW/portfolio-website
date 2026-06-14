@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大学生网站开发 | 接单作品集</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        dark: {
+                            900: '#0a0a0f',
+                            800: '#111118',
+                            700: '#1a1a24',
+                            600: '#252530',
+                            500: '#323242',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'gradient': 'gradient 15s ease infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        gradient: {
+                            '0%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                            '100%': { backgroundPosition: '0% 50%' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-gradient {
+                background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+            .bg-gradient-hero {
+                background: linear-gradient(135deg, #0a0a0f 0%, #1a1a24 50%, #0a0a0f 100%);
+                background-size: 400% 400%;
+            }
+            .glass-effect {
+                background: rgba(26, 26, 36, 0.8);
+                backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.05);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            }
+            .btn-glow {
+                box-shadow: 0 0 20px rgba(14, 165, 233, 0.4);
+            }
+            .btn-glow:hover {
+                box-shadow: 0 0 30px rgba(14, 165, 233, 0.6);
+            }
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-white font-sans">
+    <header class="fixed top-0 left-0 right-0 z-50 glass-effect">
+        <nav class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="#" class="text-xl font-bold text-gradient">Portfolio</a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="text-gray-300 hover:text-white transition-colors">首页</a>
+                    <a href="#services" class="text-gray-300 hover:text-white transition-colors">服务项目</a>
+                    <a href="#projects" class="text-gray-300 hover:text-white transition-colors">作品案例</a>
+                    <a href="#about" class="text-gray-300 hover:text-white transition-colors">关于我</a>
+                    <a href="#faq" class="text-gray-300 hover:text-white transition-colors">常见问题</a>
+                    <a href="#contact" class="px-5 py-2 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-all btn-glow">
+                        <i class="fas fa-message-circle mr-2"></i>立即咨询
+                    </a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-white">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            <div id="mobile-menu" class="md:hidden mt-4 pb-4 border-t border-gray-800 pt-4 hidden">
+                <div class="flex flex-col gap-4">
+                    <a href="#home" class="text-gray-300 hover:text-white transition-colors">首页</a>
+                    <a href="#services" class="text-gray-300 hover:text-white transition-colors">服务项目</a>
+                    <a href="#projects" class="text-gray-300 hover:text-white transition-colors">作品案例</a>
+                    <a href="#about" class="text-gray-300 hover:text-white transition-colors">关于我</a>
+                    <a href="#faq" class="text-gray-300 hover:text-white transition-colors">常见问题</a>
+                    <a href="#contact" class="px-5 py-2 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-all text-center">
+                        <i class="fas fa-message-circle mr-2"></i>立即咨询
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="min-h-screen flex items-center justify-center bg-gradient-hero animate-gradient py-20">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 bg-dark-700 rounded-full mb-8">
+                <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                <span class="text-sm text-gray-400">大学生前端开发者 | 接单中</span>
+            </div>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
+                打造<span class="text-gradient">精美网站</span>
+                <br>助力你的品牌成长
+            </h1>
+            <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10">
+                高性价比响应式网站 | 一对一沟通 | 7天快速交付 | 改到满意为止
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#contact" class="w-full sm:w-auto px-8 py-4 bg-primary-500 text-white rounded-xl font-semibold hover:bg-primary-600 transition-all btn-glow">
+                    <i class="fas fa-rocket mr-2"></i>开始合作
+                </a>
+                <a href="#projects" class="w-full sm:w-auto px-8 py-4 bg-dark-600 text-white rounded-xl font-semibold hover:bg-dark-500 transition-all border border-gray-700">
+                    <i class="fas fa-eye mr-2"></i>查看作品
+                </a>
+            </div>
+            <div class="mt-20 flex justify-center gap-16 text-gray-500">
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-white">10+</div>
+                    <div class="text-sm">完成项目</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-white">50+</div>
+                    <div class="text-sm">客户好评</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-white">98%</div>
+                    <div class="text-sm">交付准时率</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 bg-dark-800">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-primary-400 text-sm font-semibold tracking-wider uppercase">Services</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-4">服务项目</h2>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto">提供专业的前端开发服务，为你的业务量身定制解决方案</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-dark-700 rounded-2xl p-8 card-hover">
+                    <div class="w-14 h-14 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-building text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">企业/商家官网定制</h3>
+                    <p class="text-gray-400 leading-relaxed">适合门店、小微企业的品牌展示官网，包含公司介绍、产品展示、联系方式等模块，全端适配，手机电脑都好看</p>
+                </div>
+                <div class="bg-dark-700 rounded-2xl p-8 card-hover">
+                    <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-purple-700 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-palette text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">个人作品集网站</h3>
+                    <p class="text-gray-400 leading-relaxed">设计师、开发者、创作者专属个人展示页，简约高级风格，突出作品与个人优势，帮你打造专业个人名片</p>
+                </div>
+                <div class="bg-dark-700 rounded-2xl p-8 card-hover">
+                    <div class="w-14 h-14 bg-gradient-to-br from-green-500 to-green-700 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-zap text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">功能型小网站</h3>
+                    <p class="text-gray-400 leading-relaxed">预约系统、表单收集、产品展示等轻量功能站点，快速上线，满足中小团队轻量化业务需求</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-24 bg-dark-900">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-primary-400 text-sm font-semibold tracking-wider uppercase">Projects</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-4">作品案例</h2>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto">精心打造的项目案例，每一个都倾注了心血</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-dark-800 rounded-2xl overflow-hidden card-hover">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://picsum.photos/id/180/800/500" alt="奶茶店官网" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-800/80 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">奶茶品牌展示官网</h3>
+                        <p class="text-gray-400 mb-4">为本地奶茶店打造的品牌展示官网，包含菜单展示、门店地址、品牌故事等模块，响应式适配，移动端体验流畅</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-dark-600 text-gray-300 rounded-full text-sm">HTML+CSS</span>
+                            <span class="px-3 py-1 bg-dark-600 text-gray-300 rounded-full text-sm">响应式</span>
+                            <span class="px-3 py-1 bg-dark-600 text-gray-300 rounded-full text-sm">品牌展示</span>
+                        </div>
+                        <a href="#contact" class="inline-flex items-center gap-2 text-primary-400 hover:text-primary-300 font-medium">
+                            <span>咨询同款</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-dark-800 rounded-2xl overflow-hidden card-hover">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://picsum.photos/id/48/800/500" alt="设计师作品集" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark-800/80 to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-3">设计师个人作品集</h3>
+                        <p class="text-gray-400 mb-4">为UI设计师打造的个人作品集网站，极简设计风格，突出作品展示，支持作品分类与详情查看，专业感拉满</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-dark-600 text-gray-300 rounded-full text-sm">HTML+CSS</span>
+                            <span class="px-3 py-1 bg-dark-600 text-gray-300 rounded-full text-sm">极简风格</span>
+                            <span class="px-3 py-1 bg-dark-600 text-gray-300 rounded-full text-sm">作品展示</span>
+                        </div>
+                        <a href="#contact" class="inline-flex items-center gap-2 text-primary-400 hover:text-primary-300 font-medium">
+                            <span>咨询同款</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 bg-dark-800">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-primary-400 text-sm font-semibold tracking-wider uppercase">About</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-4">关于我</h2>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto">了解更多关于我的信息</p>
+            </div>
+            <div class="flex flex-col md:flex-row items-center gap-12 max-w-4xl mx-auto">
+                <div class="relative">
+                    <div class="w-48 h-48 rounded-full overflow-hidden border-4 border-primary-500/30">
+                        <img src="https://picsum.photos/id/64/400/400" alt="个人头像" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-4 -right-4 w-20 h-20 bg-gradient-to-br from-primary-500 to-purple-600 rounded-2xl flex items-center justify-center">
+                        <span class="text-2xl font-bold text-white">10+</span>
+                    </div>
+                </div>
+                <div class="flex-1">
+                    <h3 class="text-2xl font-semibold mb-4">在校大学生前端开发者</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">专注做简约、好用的响应式网站，擅长把需求落地成看得见的页面。做过10+小型网站项目，熟悉各类展示型网站开发，沟通高效、改到满意为止。</p>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 bg-dark-600 text-gray-300 rounded-xl text-sm flex items-center gap-2">
+                            <i class="fas fa-code"></i> HTML/CSS
+                        </span>
+                        <span class="px-4 py-2 bg-dark-600 text-gray-300 rounded-xl text-sm flex items-center gap-2">
+                            <i class="fas fa-mobile-alt"></i> 响应式开发
+                        </span>
+                        <span class="px-4 py-2 bg-dark-600 text-gray-300 rounded-xl text-sm flex items-center gap-2">
+                            <i class="fas fa-paint-brush"></i> 页面1:1还原
+                        </span>
+                        <span class="px-4 py-2 bg-dark-600 text-gray-300 rounded-xl text-sm flex items-center gap-2">
+                            <i class="fas fa-clock"></i> 快速交付
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-24 bg-dark-900">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-primary-400 text-sm font-semibold tracking-wider uppercase">FAQ</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-4">常见问题</h2>
+                <p class="text-gray-400 mt-4">解答你可能有的疑问</p>
+            </div>
+            <div class="space-y-4">
+                <div class="bg-dark-800 rounded-xl overflow-hidden">
+                    <button class="w-full px-6 py-5 text-left flex items-center justify-between hover:bg-dark-700 transition-colors">
+                        <span class="font-semibold">做一个网站大概多少钱？</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="px-6 pb-5 text-gray-400">
+                        根据需求复杂度定价，简单展示站几百元起，具体可以加微信沟通需求后报价，学生接单性价比高，没有中间商差价。
+                    </div>
+                </div>
+                <div class="bg-dark-800 rounded-xl overflow-hidden">
+                    <button class="w-full px-6 py-5 text-left flex items-center justify-between hover:bg-dark-700 transition-colors">
+                        <span class="font-semibold">多久可以交付？</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="px-6 pb-5 text-gray-400">
+                        简单展示类网站3-7天交付，复杂功能网站根据需求评估周期，开发全程同步进度，不会拖延交付时间。
+                    </div>
+                </div>
+                <div class="bg-dark-800 rounded-xl overflow-hidden">
+                    <button class="w-full px-6 py-5 text-left flex items-center justify-between hover:bg-dark-700 transition-colors">
+                        <span class="font-semibold">可以修改多少次？</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="px-6 pb-5 text-gray-400">
+                        交付后提供3次免费微调，大改需求可协商调整，会尽量满足你的所有合理需求，做到满意为止。
+                    </div>
+                </div>
+                <div class="bg-dark-800 rounded-xl overflow-hidden">
+                    <button class="w-full px-6 py-5 text-left flex items-center justify-between hover:bg-dark-700 transition-colors">
+                        <span class="font-semibold">网站做好后怎么上线？</span>
+                        <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                    </button>
+                    <div class="px-6 pb-5 text-gray-400">
+                        可以协助指导域名、服务器购买与部署，也可以代部署，一条龙服务帮你把网站真正上线，不用自己折腾技术问题。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 bg-dark-800">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-primary-400 text-sm font-semibold tracking-wider uppercase">Contact</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-4">联系我</h2>
+                <p class="text-gray-400 mt-4">有需求？随时联系我，期待与你的合作</p>
+            </div>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-16">
+                <div class="text-center">
+                    <div class="w-48 h-48 bg-dark-700 rounded-2xl p-3 mb-6">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=WeChat%20QR%20code%20green%20color%20simple%20clean%20design%20white%20background&image_size=square" alt="微信二维码" class="w-full h-full object-cover rounded-xl">
+                    </div>
+                    <h4 class="text-xl font-semibold mb-2">微信咨询</h4>
+                    <p class="text-gray-400">扫码添加微信，备注「做网站」</p>
+                </div>
+                <div class="text-center">
+                    <div class="mb-8">
+                        <h4 class="text-xl font-semibold mb-2">邮箱联系</h4>
+                        <a href="mailto:484669731@qq.com" class="text-primary-400 hover:text-primary-300 text-xl font-medium transition-colors">
+                            484669731@qq.com
+                        </a>
+                    </div>
+                    <p class="text-gray-400">有需求直接加微信沟通<br>看到消息会第一时间回复</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-8 bg-dark-900 border-t border-dark-700">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <p class="text-gray-500 text-sm">© 2026 大学生前端开发接单 | 用心做好每一个网站</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
